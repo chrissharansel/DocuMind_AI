@@ -7,4 +7,4 @@ python-docx
 beautifulsoup4
 pydantic-settings
 python-multipart
-microsoft-copilot-sdk==2.0.4
+httpx>=0.27,<1

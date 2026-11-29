@@ -1,20 +1,17 @@
-# Deploy this Blueprint from the repository root to create the private runtime.
-# Keep this service in the SAME Render workspace and region as the FastAPI API.
 services:
-  - type: pserv
+  - type: web
     name: documind-copilot-runtime
     runtime: docker
-    plan: starter
-    region: singapore
+    plan: free
+    region: singapore # Change this to the same region as your existing backend if desired.
     dockerfilePath: ./copilot-runtime/Dockerfile
     dockerContext: ./copilot-runtime
+    healthCheckPath: /health
     autoDeploy: true
     envVars:
-      - key: COPILOT_CONNECTION_TOKEN
-        sync: false
       - key: COPILOT_GITHUB_TOKEN
         sync: false
-      - key: COPILOT_RUNTIME_PORT
-        value: "4321"
-      - key: COPILOT_SESSION_IDLE_TIMEOUT
-        value: "900"
+      - key: COPILOT_RUNTIME_API_TOKEN
+        sync: false
+      - key: COPILOT_MODEL
+        value: auto

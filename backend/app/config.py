@@ -21,8 +21,8 @@ class Settings(BaseSettings):
     TOP_K: int = 5
 
     COPILOT_MODEL: str = "auto"
-    COPILOT_RUNTIME_ADDRESS: str = ""  # Render private hostname:port, no scheme
-    COPILOT_RUNTIME_CONNECTION_TOKEN: str = ""
+    COPILOT_RUNTIME_URL: str = ""  # Public Render HTTPS URL for the Copilot bridge
+    COPILOT_RUNTIME_API_TOKEN: str = ""  # Shared bearer token; same value on both services
 
     # Comma-separated frontend origins.
     CORS_ORIGIN: str = "http://localhost:5173"

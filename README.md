@@ -1,13 +1,5 @@
-# DocuMind AI – Oracle Stack RAG Application
+# DocuMind AI
 
-This project contains original Oracle technology sample documents and a RAG application built with:
+DocuMind AI uses React + Vite, FastAPI, MongoDB Atlas, Atlas Vector Search with Voyage AI automated embeddings, and a separately deployed GitHub Copilot SDK answer-generation bridge.
 
-- React + Vite frontend
-- FastAPI backend
-- MongoDB Atlas for metadata, original files, document chunks, and chat history
-- MongoDB Atlas Vector Search Automated Embeddings with Voyage AI
-- GitHub Copilot SDK for answer generation
-
-Start with `backend/README.md` for setup, Atlas Vector Search index configuration, and migration instructions.
-
-The backend no longer uses ChromaDB or local Sentence Transformers/PyTorch embeddings.
+For free Render deployment, follow [FREE_COPILOT_HTTPS_DEPLOYMENT.md](FREE_COPILOT_HTTPS_DEPLOYMENT.md).
