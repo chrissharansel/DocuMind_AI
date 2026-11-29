@@ -1,0 +1,21 @@
+PL/SQL Exception Handling and Transaction Control
+
+PL/SQL is Oracle Database's procedural extension to SQL. It supports variables, control structures, cursors, procedures, functions, packages, triggers, and exception handling.
+
+Exception blocks
+A PL/SQL block can include an EXCEPTION section after its executable statements. Named predefined exceptions include NO_DATA_FOUND, TOO_MANY_ROWS, ZERO_DIVIDE, and DUP_VAL_ON_INDEX. User-defined exceptions can be declared and raised explicitly.
+
+WHEN OTHERS
+WHEN OTHERS catches exceptions not handled by earlier handlers. It should not silently suppress errors. A robust handler records useful context and either re-raises the error or translates it into a documented application error. SQLERRM returns the error message for the current exception context; SQLCODE returns its numeric code.
+
+Transactions
+COMMIT makes the current transaction's changes permanent. ROLLBACK undoes uncommitted changes. SAVEPOINT creates a point to which a transaction can be rolled back. Reusable packages should be deliberate about transaction ownership; committing inside low-level utility procedures can make callers' transaction control difficult.
+
+Bulk processing
+BULK COLLECT retrieves rows in batches into collections. FORALL sends DML operations in batches and can reduce PL/SQL-to-SQL context switching. Use LIMIT with BULK COLLECT for large data sets to control memory consumption.
+
+Packages
+Packages group related procedures, functions, types, constants, and variables. A package specification defines the public interface, while the package body contains implementation. Packages improve modularity and support controlled access to business logic.
+
+Good practices
+Use bind variables, avoid unnecessary row-by-row processing, validate inputs, log errors with correlation identifiers, and test both success and failure paths. Do not expose credentials or sensitive values in exception logs.

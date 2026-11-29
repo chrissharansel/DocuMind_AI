@@ -1,0 +1,21 @@
+Oracle Cloud Infrastructure Foundations
+
+Oracle Cloud Infrastructure (OCI) is a cloud platform offering compute, storage, networking, database, identity, and application services.
+
+Regions and availability domains
+A region is a localized geographic area. Availability domains are isolated data centers within a region where available. Fault domains provide additional isolation within an availability domain. Design workloads to tolerate infrastructure failure according to business requirements.
+
+Identity and access management
+OCI IAM uses users, groups, dynamic groups, compartments, and policies to control access. Policies express who can access which resource types and where. Apply least privilege and separate duties for administration, operations, and application identities.
+
+Compartments
+Compartments organize and isolate cloud resources. They support access control, quotas, and governance boundaries. Establish a clear compartment hierarchy and avoid placing every resource in a single compartment.
+
+Networking
+Virtual Cloud Networks (VCNs) provide private network boundaries. Subnets, route tables, security lists, network security groups, gateways, and private endpoints control connectivity. Use network security groups where resource-oriented rules are appropriate.
+
+Compute and storage
+Compute instances provide virtual machines or bare metal capacity. Object Storage stores unstructured objects in buckets. Block Volumes provide persistent block storage for compute instances. Choose storage based on access pattern, durability, performance, and lifecycle requirements.
+
+Operational practices
+Use tagging, budgets, audit logs, monitoring, backups, and infrastructure-as-code where appropriate. Review identity policies regularly and protect secrets using approved vault services.

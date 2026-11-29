@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Oracle Database SQL Performance Tuning Fundamentals</title></head><body><h1>Oracle Database SQL Performance Tuning Fundamentals</h1>
+<h2>Execution plans</h2>
+<p>An execution plan describes how the database optimizer intends to execute a SQL statement. Review access paths, join methods, cardinality estimates, and operation costs. Actual runtime statistics can differ from estimates.</p>
+<h2>Indexes</h2>
+<p>Indexes can reduce the amount of data scanned for selective predicates, but they add storage and DML maintenance overhead. Choose indexes based on workload and predicate patterns rather than indexing every column.</p>
+<h2>Statistics</h2>
+<p>Optimizer statistics describe tables, columns, indexes, and data distributions. Stale or insufficient statistics can lead to poor cardinality estimates and suboptimal plans.</p>
+<h2>Bind variables</h2>
+<p>Bind variables allow SQL statements to reuse parsed cursors and reduce hard parsing. They also help prevent SQL injection when used correctly.</p>
+<h2>Joins and filtering</h2>
+<p>Apply selective predicates where appropriate, avoid accidental Cartesian joins, and verify join keys. Nested loops, hash joins, and sort merge joins have different strengths depending on row counts and data distribution.</p>
+<h2>Measurement</h2>
+<p>Measure elapsed time, CPU, logical reads, physical reads, waits, and rows processed. Compare before and after changes using representative workloads.</p></body></html>

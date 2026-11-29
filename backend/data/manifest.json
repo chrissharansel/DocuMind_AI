@@ -1,0 +1,204 @@
+[
+  {
+    "document_id": "oracle-fusion-ess-jobs",
+    "filename": "oracle-fusion-ess-jobs.pdf",
+    "title": "Monitoring Scheduled Processes in Oracle Fusion Cloud",
+    "category": "Oracle Fusion Cloud",
+    "subcategory": "Scheduled Processes and ESS",
+    "author": "DocuMind Editorial Team",
+    "description": "Overview",
+    "document_type": "technical_guide",
+    "file_format": "pdf",
+    "content_type": "application/pdf",
+    "tags": [
+      "Oracle Fusion",
+      "ESS",
+      "Scheduled Processes",
+      "Monitoring"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-ebs-ap-invoice-lifecycle",
+    "filename": "oracle-ebs-ap-invoice-lifecycle.docx",
+    "title": "Oracle E-Business Suite Payables Invoice Lifecycle",
+    "category": "Oracle E-Business Suite",
+    "subcategory": "Accounts Payable",
+    "author": "DocuMind Editorial Team",
+    "description": "Purpose",
+    "document_type": "process_guide",
+    "file_format": "docx",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "tags": [
+      "Oracle EBS",
+      "AP",
+      "Invoices",
+      "Payables"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-apex-app-builder",
+    "filename": "oracle-apex-app-builder.html",
+    "title": "Building Data-Driven Applications with Oracle APEX",
+    "category": "Oracle APEX",
+    "subcategory": "Application Development",
+    "author": "DocuMind Editorial Team",
+    "description": "<h1>Building Data-Driven Applications with Oracle APEX</h1>",
+    "document_type": "technical_guide",
+    "file_format": "html",
+    "content_type": "text/html",
+    "tags": [
+      "Oracle APEX",
+      "Interactive Grid",
+      "REST",
+      "PLSQL"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "plsql-exceptions-transactions",
+    "filename": "plsql-exceptions-transactions.txt",
+    "title": "PL SQL Exception Handling and Transaction Control",
+    "category": "Oracle Database",
+    "subcategory": "PL SQL Programming",
+    "author": "DocuMind Editorial Team",
+    "description": "PL/SQL Exception Handling and Transaction Control",
+    "document_type": "programming_guide",
+    "file_format": "txt",
+    "content_type": "text/plain",
+    "tags": [
+      "PL/SQL",
+      "Exceptions",
+      "Transactions",
+      "Oracle Database"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-bi-publisher-reports",
+    "filename": "oracle-bi-publisher-reports.pdf",
+    "title": "Oracle BI Publisher Data Models and Reports",
+    "category": "Oracle Analytics",
+    "subcategory": "BI Publisher",
+    "author": "DocuMind Editorial Team",
+    "description": "Introduction",
+    "document_type": "technical_guide",
+    "file_format": "pdf",
+    "content_type": "application/pdf",
+    "tags": [
+      "BI Publisher",
+      "Data Model",
+      "SQL",
+      "Reports"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-integration-rest-services",
+    "filename": "oracle-integration-rest-services.docx",
+    "title": "Integrating Oracle Applications Through REST APIs",
+    "category": "Oracle Integration",
+    "subcategory": "REST API Integration",
+    "author": "DocuMind Editorial Team",
+    "description": "Overview",
+    "document_type": "integration_guide",
+    "file_format": "docx",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "tags": [
+      "REST API",
+      "Oracle Fusion",
+      "Oracle EBS",
+      "Integration"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-cloud-oci-foundations",
+    "filename": "oracle-cloud-oci-foundations.txt",
+    "title": "Oracle Cloud Infrastructure Foundations",
+    "category": "Oracle Cloud Infrastructure",
+    "subcategory": "Cloud Foundations",
+    "author": "DocuMind Editorial Team",
+    "description": "Oracle Cloud Infrastructure Foundations",
+    "document_type": "cloud_guide",
+    "file_format": "txt",
+    "content_type": "text/plain",
+    "tags": [
+      "OCI",
+      "IAM",
+      "Networking",
+      "Compute",
+      "Object Storage"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-database-sql-performance",
+    "filename": "oracle-database-sql-performance.html",
+    "title": "Oracle Database SQL Performance Tuning Fundamentals",
+    "category": "Oracle Database",
+    "subcategory": "SQL Performance",
+    "author": "DocuMind Editorial Team",
+    "description": "<h1>Oracle Database SQL Performance Tuning Fundamentals</h1>",
+    "document_type": "technical_guide",
+    "file_format": "html",
+    "content_type": "text/html",
+    "tags": [
+      "Oracle Database",
+      "SQL Tuning",
+      "Indexes",
+      "Execution Plan"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-fusion-security-roles",
+    "filename": "oracle-fusion-security-roles.pdf",
+    "title": "Oracle Fusion Cloud Security Roles and Access",
+    "category": "Oracle Fusion Cloud",
+    "subcategory": "Security and Role Management",
+    "author": "DocuMind Editorial Team",
+    "description": "Security model overview",
+    "document_type": "security_guide",
+    "file_format": "pdf",
+    "content_type": "application/pdf",
+    "tags": [
+      "Oracle Fusion",
+      "Security",
+      "Roles",
+      "Privileges",
+      "IAM"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  },
+  {
+    "document_id": "oracle-integration-cloud-orchestration",
+    "filename": "oracle-integration-cloud-orchestration.docx",
+    "title": "Oracle Integration Cloud Orchestration Concepts",
+    "category": "Oracle Integration",
+    "subcategory": "Oracle Integration Cloud",
+    "author": "DocuMind Editorial Team",
+    "description": "Introduction",
+    "document_type": "integration_guide",
+    "file_format": "docx",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "tags": [
+      "OIC",
+      "Integrations",
+      "Adapters",
+      "Orchestration"
+    ],
+    "source": "documind_sample_dataset",
+    "status": "active"
+  }
+]
