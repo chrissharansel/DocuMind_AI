@@ -67,3 +67,12 @@ Redeploy the FastAPI service. Keep the existing start command and frontend confi
 - The FastAPI backend no longer imports or hosts the Copilot SDK, reducing its memory footprint.
 
 This is intended for a hobby/demo deployment, not production availability guarantees.
+
+
+### Copilot SDK storage configuration
+
+The HTTPS bridge uses `CopilotClient(mode="empty")` with an explicit
+`COPILOT_BASE_DIRECTORY` (`/tmp/documind-copilot-state`). Render's free
+filesystem is ephemeral, so this directory is temporary. DocuMind chat
+history remains stored in MongoDB Atlas; Copilot session state is not
+intended to be durable across service restarts.

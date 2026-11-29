@@ -34,9 +34,15 @@ async def _generate(prompt: str) -> str:
     if not github_token:
         raise RuntimeError("COPILOT_GITHUB_TOKEN is not configured")
 
+    # Empty mode requires an explicit storage location. Render's filesystem is
+    # ephemeral, which is acceptable here because each request creates a fresh
+    # session and DocuMind stores chat history separately in MongoDB.
+    base_directory = os.getenv("COPILOT_BASE_DIRECTORY", "/tmp/documind-copilot-state")
+    os.makedirs(base_directory, exist_ok=True)
+
     client = CopilotClient(
         mode="empty",
-        runtime=RuntimeConnection.for_inprocess(),
+        runtime=RuntimeConnection.for_default(base_directory=base_directory),
         github={"token": github_token},
     )
     async with client:
