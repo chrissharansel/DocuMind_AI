@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException
@@ -8,7 +9,7 @@ from app.database.mongodb import chat_history_collection
 from app.services.vector_service import search_chunks
 from app.services.llm_service import generate_answer
 
-
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
 
 
@@ -22,22 +23,25 @@ class ChatRequest(BaseModel):
 @router.post("")
 async def chat(payload: ChatRequest):
     try:
+        logger.info("CHAT: request received")
+        logger.info("CHAT: starting MongoDB Atlas Vector Search")
         matches = search_chunks(
             payload.question,
             payload.top_k,
-            payload.category
+            payload.category,
         )
+        logger.info("CHAT: vector search completed; retrieved_chunks=%s", len(matches))
 
+        logger.info("CHAT: starting Copilot answer generation")
         answer = await generate_answer(payload.question, matches)
+        logger.info("CHAT: Copilot answer generation completed")
 
         sources = []
         seen = set()
-
         for match in matches:
-            meta = match["metadata"]
-            doc_id = meta["document_id"]
-
-            if doc_id not in seen:
+            meta = match.get("metadata", {})
+            doc_id = meta.get("document_id")
+            if doc_id and doc_id not in seen:
                 seen.add(doc_id)
                 sources.append({
                     "document_id": doc_id,
@@ -62,4 +66,6 @@ async def chat(payload: ChatRequest):
         }
 
     except Exception as exc:
-        raise HTTPException(500, f"Chat failed: {exc}")
+        logger.exception("CHAT: request failed")
+        # Keep internal SDK/database details in server logs, not API responses.
+        raise HTTPException(500, "Chat generation failed. Check backend logs.") from exc

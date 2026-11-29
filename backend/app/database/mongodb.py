@@ -5,8 +5,12 @@ from app.config import settings
 
 client = MongoClient(
     settings.MONGODB_URI,
-    serverSelectionTimeoutMS=10000,
-    connectTimeoutMS=10000,
+    serverSelectionTimeoutMS=5000,
+    connectTimeoutMS=5000,
+    maxPoolSize=5,
+    minPoolSize=0,
+    maxConnecting=2,
+    retryWrites=True,
 )
 db = client[settings.MONGODB_DATABASE]
 

@@ -233,3 +233,16 @@ Once validated, the old ChromaDB directory can be archived or deleted from the o
 - Indexing status `completed` means chunks have been written to MongoDB. Automated embedding/index synchronization is asynchronous; the Atlas index must be `READY` before searches can return the new chunks.
 - Protect indexing and upload endpoints with authentication before exposing them publicly.
 - Apply file-size limits and rate limits before production use.
+
+
+## Low-memory Render deployment notes
+
+For a small Render instance, use one Uvicorn worker and limit concurrent connections. In Render > Settings > Start Command, use:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --limit-concurrency 5 --timeout-keep-alive 5
+```
+
+Keep `WEB_CONCURRENCY=1` if configured. The backend defers Copilot SDK and document-format imports until those features are used, limits the RAG prompt context to 12,000 characters, serializes Copilot generations, and uses a small MongoDB connection pool. `uvicorn` is installed without optional standard extras.
+
+These are memory optimizations, not a guarantee that every workload fits within 512 MB. The Copilot runtime can still exceed a small instance's memory limit. Monitor Render Metrics and Events while testing. Avoid bulk document re-indexing on the web instance; the existing Atlas chunks should not be re-indexed just to deploy these optimizations.

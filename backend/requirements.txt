@@ -1,5 +1,5 @@
 fastapi
-uvicorn[standard]
+uvicorn
 pymongo>=4.7,<5
 python-dotenv
 pymupdf
