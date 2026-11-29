@@ -53,7 +53,7 @@ export default function App() {
       <div className="brand"><div className="brandmark">D</div><div><b>DocuMind AI</b><small>Oracle Knowledge Base</small></div></div>
       <button className={tab === 'chat' ? 'nav active' : 'nav'} onClick={() => setTab('chat')}>✦ Ask documents</button>
       <button className={tab === 'docs' ? 'nav active' : 'nav'} onClick={() => setTab('docs')}>▤ Document library</button>
-      <div className="sidebottom"><span className="dot"></span> Local RAG workspace</div>
+      <div className="sidebottom"><span className="dot"></span> Atlas RAG workspace</div>
     </aside>
     <main className="main">
       <header><div><span className="eyebrow">DOCUMENT INTELLIGENCE</span><h1>{tab === 'chat' ? 'Ask your Oracle documents' : 'Document library'}</h1><p>Search across Oracle technology guides using natural language.</p></div>
@@ -69,7 +69,7 @@ export default function App() {
         <div className="docgrid">{documents.map(d => <article className="doc" key={d.document_id}><div className="fileicon">{(d.file_format || 'DOC').toUpperCase()}</div><div className="category">{d.category}</div><h3>{d.title}</h3><p>{d.author}</p><div className="docfoot"><span>{d.file_format?.toUpperCase()}</span><span className={d.indexing_status === 'completed' ? 'status done' : 'status'}>{d.indexing_status}</span></div></article>)}</div>
         <button className="indexwide" onClick={runIndexing} disabled={busy}>{busy ? 'Indexing documents…' : 'Run RAG indexing'}</button>
       </section>}
-      <footer>DocuMind AI · MongoDB Atlas + ChromaDB + GitHub Copilot SDK</footer>
+      <footer>DocuMind AI · MongoDB Atlas Vector Search + Voyage AI + GitHub Copilot SDK</footer>
     </main>
   </div>;
 }

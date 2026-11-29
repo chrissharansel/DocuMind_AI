@@ -1,4 +1,3 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,11 +10,11 @@ class Settings(BaseSettings):
     METADATA_COLLECTION: str = "document_metadata"
     BLOB_COLLECTION: str = "document_blobs"
     INDEX_COLLECTION: str = "document_index_status"
+    CHUNKS_COLLECTION: str = "document_chunks"
 
-    CHROMA_PATH: str = "./storage/chroma"
-    CHROMA_COLLECTION: str = "documind_chunks"
-
-    EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
+    # Must match the Atlas Vector Search index created in MongoDB Atlas.
+    VECTOR_SEARCH_INDEX: str = "documind_chunks_auto"
+    VOYAGE_MODEL: str = "voyage-4"
 
     CHUNK_SIZE: int = 500
     CHUNK_OVERLAP: int = 75
@@ -24,7 +23,7 @@ class Settings(BaseSettings):
     COPILOT_GITHUB_TOKEN: str = ""
     COPILOT_MODEL: str = "auto"
 
-    # Frontend CORS origins (comma-separated)
+    # Comma-separated frontend origins.
     CORS_ORIGIN: str = "http://localhost:5173"
 
     model_config = SettingsConfigDict(

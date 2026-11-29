@@ -1,9 +1,7 @@
 fastapi
 uvicorn[standard]
-pymongo
+pymongo>=4.7,<5
 python-dotenv
-chromadb
-sentence-transformers
 pymupdf
 python-docx
 beautifulsoup4

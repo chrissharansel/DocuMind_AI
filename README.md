@@ -1,9 +1,13 @@
-# DocuMind AI – Oracle Stack Dataset + Application
+# DocuMind AI – Oracle Stack RAG Application
 
-This ZIP contains:
-1. A set of original Oracle technology sample documents in PDF, DOCX, TXT, and HTML formats.
-2. A manifest with document metadata (title, category, author, description, tags, format).
-3. A Python MongoDB loader that stores metadata and original file bytes in separate collections.
-4. A FastAPI + ChromaDB RAG backend with semantic search and Copilot SDK integration.
+This project contains original Oracle technology sample documents and a RAG application built with:
 
-Start with `backend/README.md`.
+- React + Vite frontend
+- FastAPI backend
+- MongoDB Atlas for metadata, original files, document chunks, and chat history
+- MongoDB Atlas Vector Search Automated Embeddings with Voyage AI
+- GitHub Copilot SDK for answer generation
+
+Start with `backend/README.md` for setup, Atlas Vector Search index configuration, and migration instructions.
+
+The backend no longer uses ChromaDB or local Sentence Transformers/PyTorch embeddings.

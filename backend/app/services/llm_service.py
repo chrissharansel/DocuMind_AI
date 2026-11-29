@@ -21,7 +21,7 @@ async def generate_answer(
 
     Args:
         question: User's question.
-        matches: Relevant document chunks retrieved from ChromaDB.
+        matches: Relevant document chunks retrieved from MongoDB Atlas Vector Search.
 
     Returns:
         AI-generated answer with source references.
