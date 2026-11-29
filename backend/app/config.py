@@ -20,8 +20,9 @@ class Settings(BaseSettings):
     CHUNK_OVERLAP: int = 75
     TOP_K: int = 5
 
-    COPILOT_GITHUB_TOKEN: str = ""
     COPILOT_MODEL: str = "auto"
+    COPILOT_RUNTIME_ADDRESS: str = ""  # Render private hostname:port, no scheme
+    COPILOT_RUNTIME_CONNECTION_TOKEN: str = ""
 
     # Comma-separated frontend origins.
     CORS_ORIGIN: str = "http://localhost:5173"
