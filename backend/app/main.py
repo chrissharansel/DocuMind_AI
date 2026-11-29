@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import httpx
 
 from app.config import settings
 from app.database.mongodb import (
@@ -56,14 +57,20 @@ def root():
 
 
 @app.get("/health")
-def health():
+async def health():
+    """Return independent health checks for the API, MongoDB/Atlas, and Copilot."""
     result = {
+        "backend": {"connected": True, "service": settings.APP_NAME},
         "api": "healthy",
-        "mongodb": {"connected": False},
+        "mongodb": {"connected": False, "database": settings.MONGODB_DATABASE},
         "vector_store": {
             "provider": "mongodb_atlas",
             "connected": False,
+            "collection": settings.CHUNKS_COLLECTION,
+            "index_name": settings.VECTOR_SEARCH_INDEX,
+            "embedding_model": settings.VOYAGE_MODEL,
         },
+        "copilot": {"connected": False, "configured": bool(settings.COPILOT_RUNTIME_URL)},
     }
 
     try:
@@ -80,7 +87,34 @@ def health():
         logger.exception("MongoDB health check failed")
         result["mongodb"] = {
             "connected": False,
+            "database": settings.MONGODB_DATABASE,
             "error": "MongoDB connection failed",
+        }
+
+    runtime_url = settings.COPILOT_RUNTIME_URL.strip().rstrip("/")
+    if runtime_url:
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(6.0, connect=3.0)) as client:
+                response = await client.get(f"{runtime_url}/health")
+                response.raise_for_status()
+                payload = response.json()
+                result["copilot"] = {
+                    "connected": payload.get("status") == "ok",
+                    "service": payload.get("service", "Copilot Runtime"),
+                    "http_status": response.status_code,
+                }
+        except Exception as exc:
+            logger.warning("Copilot health check failed: %s", type(exc).__name__)
+            result["copilot"] = {
+                "connected": False,
+                "configured": True,
+                "error": "Copilot runtime is unavailable",
+            }
+    else:
+        result["copilot"] = {
+            "connected": False,
+            "configured": False,
+            "error": "COPILOT_RUNTIME_URL is not configured",
         }
 
     return result
